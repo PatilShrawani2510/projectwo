@@ -1,0 +1,350 @@
+/* ========================================
+   PodCaster Dashboard – Black/Red/White Grid
+   Pure HTML + CSS – No JS, No AI fluff
+   ======================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #f5f2f2;
+    color: #fff;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    height: 100%;
+    overflow: hidden;
+    padding: 5px;
+}
+
+.container {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    height: 100vh;
+    gap: 0;
+}
+
+/* ========= SIDEBAR ========= */
+.sidebar {
+    background: #4f0a0a;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    border-right: 1px solid #333;
+}
+
+.logo {
+    width: 40px;
+    height: 40px;
+    background: #0f0;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 18px;
+    margin-bottom: 15px;
+}
+
+.user {
+    font-size: 14px;
+    margin-bottom: 20px;
+    line-height: 1.4;
+}
+.user small {
+    color: #888;
+    font-size: 11px;
+}
+
+.add-btn {
+    background: #0cc;
+    color: #030202;
+    border: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    font-size: 20px;
+    cursor: pointer;
+    margin-bottom: 30px;
+}
+
+.nav {
+    flex-grow: 1;
+}
+.nav-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 10px;
+    color: #aaa;
+    text-decoration: none;
+    border-radius: 8px;
+    margin-bottom: 5px;
+    font-size: 14px;
+}
+.nav-item:hover,
+.nav-item.active {
+    background: #222;
+    color: #fff;
+}
+.nav-item .badge {
+    background: #f33;
+    color: #fff;
+    font-size: 10px;
+    padding: 2px 6px;
+    border-radius: 10px;
+}
+
+.footer {
+    margin-top: auto;
+    font-size: 12px;
+    color: #666;
+}
+.footer span {
+    color: #0cc;
+}
+
+/* ========= MAIN GRID ========= */
+.main-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: auto auto auto;
+    gap: 16px;
+    padding: 20px;
+    grid-template-areas:
+        "subs streams engage watch"
+        "chart chart gauge webinar"
+        "episodes episodes episodes episodes";
+}
+
+/* Top 4 Stats */
+.new-subs   { grid-area: subs; }
+.streams    { grid-area: streams; }
+.engagement { grid-area: engage; }
+.watch-time { grid-area: watch; }
+
+.stat-card {
+    background: #b44848;
+    padding: 16px;
+    border-radius: 12px;
+    border: 1px solid #333;
+}
+.stat-card .label {
+    font-size: 12px;
+    color: #db8686;
+    margin-bottom: 8px;
+}
+.stat-card .value {
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 4px;
+}
+.stat-card .change {
+    font-size: 11px;
+}
+.change.red { color: #f66; }
+.change.green { color: #6f6; }
+
+/* Audience Chart */
+.audience {
+    grid-area: chart;
+    background: #c17676;
+    padding: 16px;
+    border-radius: 12px;
+    border: 1px solid #333;
+}
+.chart-header {
+    margin-bottom: 16px;
+}
+.chart-header .title {
+    font-size: 16px;
+    font-weight: 600;
+}
+.chart-header .subtitle {
+    font-size: 20px;
+    font-weight: bold;
+}
+.chart-header small {
+    color: #6f6;
+    font-size: 12px;
+}
+
+.bar-chart {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    height: 140px;
+    margin-bottom: 10px;
+}
+.bar {
+    width: 28px;
+    background: linear-gradient(to top, #0cc, #099);
+    border-radius: 4px 4px 0 0;
+}
+
+.chart-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: #f5a0a0;
+}
+
+/* Gauge */
+.gauge-card {
+    grid-area: gauge;
+    background: #db5b5b;
+    padding: 16px;
+    border-radius: 12px;
+    border: 1px solid #333;
+    text-align: center;
+}
+.gauge-title {
+    font-size: 14px;
+    margin-bottom: 12px;
+    color: #aaa;
+}
+.gauge {
+    width: 120px;
+    height: 120px;
+    margin: 0 auto 12px;
+    position: relative;
+    background: conic-gradient(#333 0% 76.7%, #222 76.7% 100%);
+    border-radius: 50%;
+}
+.gauge::before {
+    content: '';
+    position: absolute;
+    top: 12px; left: 12px;
+    right: 12px; bottom: 12px;
+    background: #e26d6d;
+    border-radius: 50%;
+}
+.gauge-fill {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: conic-gradient(#0cc 0% 76.7%, transparent 76.7% 100%);
+    border-radius: 50%;
+    clip-path: polygon(50% 50%, 100% 0%, 100% 100%);
+    transform: rotate(0);
+    transform-origin: 50% 50%;
+}
+.gauge-center {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 18px;
+    font-weight: bold;
+}
+.gauge-footer {
+    font-size: 11px;
+    color: #888;
+}
+.gauge-footer span {
+    color: #fff;
+}
+
+/* Webinar */
+.webinar-card {
+    grid-area: webinar;
+    background: #e25656;
+    padding: 16px;
+    border-radius: 12px;
+    border: 1px solid #333;
+    display: flex;
+    flex-direction: column;
+}
+.webinar-title {
+    font-size: 14px;
+    color: #0cc;
+    margin-bottom: 8px;
+}
+.webinar-text {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+.webinar-link {
+    font-size: 12px;
+    color: #aaa;
+    margin-bottom: 16px;
+    line-height: 1.4;
+}
+.webinar-btn {
+    background: #0cc;
+    color: #000;
+    border: none;
+    padding: 10px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    align-self: flex-start;
+}
+
+/* Episodes */
+.episodes-card {
+    grid-area: episodes;
+    background: #111;
+    padding: 16px;
+    border-radius: 12px;
+    border: 1px solid #333;
+}
+.episodes-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+.episodes-header .title {
+    font-size: 16px;
+    font-weight: 600;
+}
+.see-all {
+    font-size: 12px;
+    color: #0cc;
+    text-decoration: none;
+}
+.episode {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid #222;
+}
+.episode:last-child { border-bottom: none; }
+.rank {
+    background: #333;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: bold;
+}
+.info {
+    flex-grow: 1;
+    margin-left: 12px;
+}
+.info .name {
+    font-weight: 600;
+    font-size: 14px;
+}
+.info .guest {
+    font-size: 11px;
+    color: #888;
+}
+.views {
+    font-size: 13px;
+    color: #aaa;
+}
+.live {
+    background: #f33;
+    color: #fff;
+    font-size: 10px;
+    padding: 2px 6px;
+    border-radius: 4px;
+    margin-left: 8px;
+}

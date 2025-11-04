@@ -1,0 +1,106 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,body {
+    height: 100%;
+    width: 100%;
+    background-color: rgb(255, 203, 213);
+}
+
+#first{
+    height:600px ;
+    width: 50%;
+    max-width: 100%;
+    background-color: white;
+    margin-top: 3%;
+    margin-left: 35%;
+    position: relative;
+    box-shadow: 1px 1px 4px rgb(122, 121, 121);
+    border-radius: 10px;
+}
+
+#second{
+    height: 450px;
+    width: 350px;
+    max-width: 100%;
+    max-height: 100%;
+    background-color: rgb(159, 0, 0);
+    position: absolute;
+    left: -30%;
+    top: 13%;
+    box-shadow: 1px 1px 6px rgb(101, 101, 101);
+    padding: 35px;
+    border-radius: 10px;
+}
+
+#innerform{
+   position: absolute;
+   height: 490px;
+   width: 400px;
+   background-color: rgb(252, 249, 249);
+   margin-top: 8%;
+   margin-left: 30%;
+   padding: 15px;
+   border-radius: 10px;
+   box-shadow: 1px 1px 10px rgb(152, 152, 152);
+}
+
+#heading{
+    font-family: cursive;
+    font-weight: bold;
+    font-size: 35px;
+    text-align: center;
+}
+
+#info{
+    font-size: 20px;
+    font-family: cursive;
+    margin-left: 5%;
+}
+
+#s{
+    font-size: 20px;
+    border-radius: 5px;
+    border: none;
+    outline: none;
+    font-family: cursive;
+    margin-top: 2%;
+    margin-left: 5%;
+}
+
+#button{
+    padding: 10px;
+    width: 150px;
+    position: absolute;
+    margin-top: 8%;
+    left: 33%;
+    border: none;
+    background-color: rgb(195, 3, 3);
+    border-radius: 25px;
+    color: white;
+    font-size: 30px;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    transition: 0.5s;
+}
+
+#button:hover{
+    background-color: transparent;
+    color: black;
+    box-shadow: 2px 2px 5px rgb(120, 119, 119);
+}
+
+#us{
+    color: white;
+    font-size: 45px;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    text-align: center;
+}
+
+p{
+    color: white;
+    font-size: 25px;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+}
